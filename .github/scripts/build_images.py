@@ -1320,6 +1320,7 @@ BUTTONS = [
     ("btn-linkedin", "LinkedIn", "linkedin", "left", "pink", ROW_W),
     ("btn-contact", "Get in touch", "arrow-right", "right", "primary", ROW_W),
     ("btn-cverdict-live", "View CVErdict live site", "arrow-up-right", "right", "primary", None),
+    ("btn-openfix-live", "View OpenFix live site", "arrow-up-right", "right", "primary", None),
 ]
 
 BTN_STYLES = {  # globals.css .btn-ghost-* / .btn-primary
