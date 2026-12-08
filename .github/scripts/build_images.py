@@ -1107,9 +1107,6 @@ CARDS = [
     ("snyk-ai-secure-pipeline", "snyk-ai-secure-pipeline",
      "End-to-end DevSecOps demo: Snyk Code, OSS, Container and IaC, plus an MCP server for "
      "Claude Code.", "JavaScript", "#f1e05a", "DevSecOps"),
-    ("claude-snyk-security-expert", "claude-snyk-security-expert",
-     "Snyk-powered security subagent for Claude Code: enterprise vulnerability assessment "
-     "and remediation.", "Claude Code", CYAN, "Subagent"),
 ]
 
 CW, CH, PAD = 400, 182, 24
