@@ -1094,6 +1094,10 @@ CARDS = [
      "Turns scanner findings into verified fixes with any model. Each patch is proven by a "
      "rescan, your tests and a regression test, then lands as a draft PR.",
      "Python", "#3572A5", "Verified fixes"),
+    ("pqshift", "PQShift",
+     "Finds every key that breaks on Q-Day, in code, certificates, SSH and TLS config, then "
+     "plans the post-quantum migration and proves it happened.",
+     "TypeScript", "#3178c6", "Post-quantum"),
     ("agentinel", "agentinel",
      "Red-teams and statically audits MCP servers and AI agents against the OWASP Agentic "
      "Top 10 (2026).", "Python", "#3572A5", "MCP & agents"),
@@ -1312,6 +1316,7 @@ BUTTONS = [
     ("btn-contact", "Get in touch", "arrow-right", "right", "primary", ROW_W),
     ("btn-cverdict-live", "View CVErdict live site", "arrow-up-right", "right", "primary", None),
     ("btn-openfix-live", "View OpenFix live site", "arrow-up-right", "right", "primary", None),
+    ("btn-pqshift-live", "View PQShift live site", "arrow-up-right", "right", "primary", None),
 ]
 
 BTN_STYLES = {  # globals.css .btn-ghost-* / .btn-primary
