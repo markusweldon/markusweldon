@@ -35,16 +35,16 @@
 
 **Security tooling for the agentic-AI era**
 
-<a href="https://cverdict.dev"><img src="images/btn-cverdict-live.svg" alt="View CVErdict live site"></a>
-<a href="https://openfix.dev"><img src="images/btn-openfix-live.svg" alt="View OpenFix live site"></a>
-<a href="https://pqcshift.dev"><img src="images/btn-pqcshift-live.svg" alt="View PQCShift live site"></a>
+<a href="https://raidar.dev"><img src="images/card-raidar.svg?v=2" width="400" alt="Raidar: replays real AI-driven attacks, step by step, and shows what would have stopped them. Opens raidar.dev."></a>
+<a href="https://cverdict.dev"><img src="images/card-cverdict.svg?v=2" width="400" alt="CVErdict: thousands of new software flaws come out every month. See the few worth your time, and why. Opens cverdict.dev."></a>
+<a href="https://openfix.dev"><img src="images/card-openfix.svg?v=2" width="400" alt="OpenFix: takes what your security scanner finds, has any AI model write the fix, then proves it works. Opens openfix.dev."></a>
+<a href="https://pqcshift.dev"><img src="images/card-pqcshift.svg?v=2" width="400" alt="PQCShift: finds the encryption a quantum computer could break, and plans your move to something safe. Opens pqcshift.dev."></a>
 
-<a href="https://github.com/markusweldon/cverdict"><img src="images/card-cverdict.svg" width="400" alt="CVErdict: CVE Verdict - cuts through the noise of the CVE program surge to show which new vulnerabilities need attention and why."></a>
-<a href="https://github.com/markusweldon/openfix"><img src="images/card-openfix.svg" width="400" alt="OpenFix: turns scanner findings into verified fixes with any model. Each patch is proven by a rescan, your tests and a regression test, then lands as a draft PR."></a>
-<a href="https://github.com/markusweldon/pqcshift"><img src="images/card-pqcshift.svg" width="400" alt="PQCShift: finds every key that breaks on Q-Day, in code, certificates, SSH and TLS config, then plans the post-quantum migration and proves it happened."></a>
-<a href="https://github.com/markusweldon/agentinel"><img src="images/card-agentinel.svg" width="400" alt="agentinel: red-teams and statically audits MCP servers and AI agents against the OWASP Agentic Top 10 (2026)"></a>
-<a href="https://github.com/markusweldon/claude-owasp-security-skills"><img src="images/card-claude-owasp-security-skills.svg" width="400" alt="claude-owasp-security-skills: OWASP Top 10:2025, API, Mobile, LLM/Agentic and CI/CD standards, shipped as Claude Code skills"></a>
-<a href="https://github.com/markusweldon/snyk-ai-secure-pipeline"><img src="images/card-snyk-ai-secure-pipeline.svg" width="400" alt="snyk-ai-secure-pipeline: end-to-end DevSecOps demo with Snyk Code, OSS, Container, IaC and an MCP server for Claude Code"></a>
+<a href="https://markusweldon.github.io/agentinel/"><picture><source media="(max-width: 640px)" srcset="images/card-agentinel-wide.svg?v=2"><img src="images/card-agentinel.svg?v=2" alt="Agentinel: checks what your AI agents can reach, and warns when they could leak data. Opens example reports."></picture></a>
+<a href="https://github.com/markusweldon/claude-owasp-security-skills"><picture><source media="(max-width: 640px)" srcset="images/card-claude-owasp-security-skills-wide.svg?v=2"><img src="images/card-claude-owasp-security-skills.svg?v=2" alt="OWASP skills for Claude Code: gives Claude Code the OWASP security rules while it writes your code."></picture></a>
+<a href="https://github.com/markusweldon/snyk-ai-secure-pipeline"><picture><source media="(max-width: 640px)" srcset="images/card-snyk-ai-secure-pipeline-wide.svg?v=2"><img src="images/card-snyk-ai-secure-pipeline.svg?v=2" alt="AI secure pipeline: four AI assistants built an app, and Snyk caught the holes they left."></picture></a>
+
+Source code: [Raidar](https://github.com/markusweldon/raidar) · [CVErdict](https://github.com/markusweldon/cverdict) · [OpenFix](https://github.com/markusweldon/openfix) · [PQCShift](https://github.com/markusweldon/pqcshift) · [Agentinel](https://github.com/markusweldon/agentinel)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/synthwave-divider.svg">
