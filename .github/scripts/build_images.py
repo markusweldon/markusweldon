@@ -23,6 +23,7 @@ With a second folder (markusweldon.com's public/hero), also writes the
 site hero's horizon strips: the same skyline, Mt Hood and Silicon Forest.
 """
 
+import base64
 import math
 import random
 import sys
@@ -62,9 +63,6 @@ ICONS = {
     "code": '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
     "building-2": '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
 }
-
-# GitHub's mark (Octicons, MIT), 16x16, filled; the site's project cards use it.
-OCTOCAT = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
 
 
 def fmt(v: float) -> str:
@@ -1084,32 +1082,39 @@ def header(f: Fonts, text: bool = True, phone: bool = False) -> str:
 
 
 # ══ Project cards ══════════════════════════════════════════════════════════
+# A picture of the project in its own colours, one plain sentence, and where
+# the click goes. The pictures are in covers/ (see covers/covers.mjs).
 
-# (repo, title, description, language, language colour, topic)
+COVERS = Path(__file__).resolve().parent / "covers"
+
+# (repo, title, cover, sentence, where the click goes, the project's colour)
 CARDS = [
-    ("cverdict", "CVErdict",
-     "CVE Verdict: cuts through the noise of the CVE program surge to show which new "
-     "vulnerabilities need attention and why.", "TypeScript", "#3178c6", "CVE triage"),
-    ("openfix", "OpenFix",
-     "Turns scanner findings into verified fixes with any model. Each patch is proven by a "
-     "rescan, your tests and a regression test, then lands as a draft PR.",
-     "Python", "#3572A5", "Verified fixes"),
-    ("pqcshift", "PQCShift",
-     "Finds every key that breaks on Q-Day, in code, certificates, SSH and TLS config, then "
-     "plans the post-quantum migration and proves it happened.",
-     "TypeScript", "#3178c6", "Post-quantum"),
-    ("agentinel", "agentinel",
-     "Red-teams and statically audits MCP servers and AI agents against the OWASP Agentic "
-     "Top 10 (2026).", "Python", "#3572A5", "MCP & agents"),
-    ("claude-owasp-security-skills", "claude-owasp-security-skills",
-     "OWASP Top 10:2025, API, Mobile, LLM/Agentic and CI/CD standards, shipped as Claude "
-     "Code skills.", "Shell", "#89e051", "Claude Code skills"),
-    ("snyk-ai-secure-pipeline", "snyk-ai-secure-pipeline",
-     "End-to-end DevSecOps demo: Snyk Code, OSS, Container and IaC, plus an MCP server for "
-     "Claude Code.", "JavaScript", "#f1e05a", "DevSecOps"),
+    ("raidar", "Raidar", "raidar",
+     "Replays real AI-driven attacks, step by step, and shows what would have stopped them.",
+     "raidar.dev", "#ff6b6d"),
+    ("cverdict", "CVErdict", "cverdict",
+     "Thousands of new software flaws come out every month. See the few worth your time, and why.",
+     "cverdict.dev", "#ffa94d"),
+    ("openfix", "OpenFix", "openfix",
+     "Takes what your security scanner finds, has any AI model write the fix, then proves it works.",
+     "openfix.dev", "#c6f432"),
+    ("pqcshift", "PQCShift", "pqcshift",
+     "Finds the encryption a quantum computer could break, and plans your move to something safe.",
+     "pqcshift.dev", "#b9a2ff"),
+]
+SMALL_CARDS = [
+    ("agentinel", "Agentinel", "agentinel",
+     "Checks what your AI agents can reach, and warns when they could leak data.",
+     "See example reports", "#22d3ee"),
+    ("claude-owasp-security-skills", "OWASP skills for Claude Code", "skills",
+     "Gives Claude Code the OWASP security rules while it writes your code.",
+     "View on GitHub", "#7db1ff"),
+    ("snyk-ai-secure-pipeline", "AI secure pipeline", "pipeline",
+     "A hands-on workshop: scan an app built by four AI assistants, then fix what Snyk finds.",
+     "View on GitHub", "#ff8fd0"),
 ]
 
-CW, CH, PAD = 400, 182, 24
+CW, PAD = 400, 24
 
 
 def pill(f: Fonts, x: float, y: float, text: str, dot: str | None = None,
@@ -1153,49 +1158,33 @@ def panel(w: float, h: float, wash: bool = False, top_line: bool = False) -> lis
     return out
 
 
-def card(f: Fonts, title: str, desc: str, lang: str, lang_colour: str, topic: str) -> str:
-    out = panel(CW, CH) + [f'<path transform="translate({PAD} {PAD})" d="{OCTOCAT}" fill="{PINK}"/>']
-    d, _ = f.mono_semibold.path(title, 16, PAD + 26, PAD + 13)
-    # The header name's pink-to-cyan gradient, fitted to each title's own
-    # width so short and long names both run the full range.
-    out.insert(0, f'<defs><linearGradient id="title" x1="0" y1="0" x2="1" y2="0">'
-                  f'<stop offset="0" stop-color="#ff9de2"/><stop offset="0.45" stop-color="{PINK}"/>'
-                  f'<stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>')
-    out.append(f'<path d="{d}" fill="url(#title)"/>')
-    lines = f.sans.wrap(desc, 14, CW - 2 * PAD)
-    if len(lines) > 3:
-        sys.exit(f"Card description for {title} needs more than three lines")
-    for i, line in enumerate(lines):
-        d, _ = f.sans.path(line, 14, PAD, PAD + 44 + i * 22.75)
-        out.append(f'<path d="{d}" fill="{TEXT_2}"/>')
-    x, y = PAD, CH - PAD - 22
-    p, w = pill(f, x, y, lang, lang_colour)
-    out.append(p)
-    p, w2 = pill(f, x + w + 6, y, topic)
-    out.append(p)
-    out.append(repo_button(f, CW - PAD, y, x + w + 6 + w2 + 16))   # at least 16px clear of the tags
-    return svg(CW, CH, "\n".join(out), title, margin=CARD_GAP)
-
-
-def repo_button(f: Fonts, right: float, y: float, room_from: float, h: float = 22) -> str:
-    """The site's "View on GitHub" button (globals.css .btn-repo) at tag
-    size, right-aligned on the card's tag row: a dark pill with a cyan
-    border, the GitHub mark and the label in cyan. The whole card links to
-    the repo, so it tells the truth about where a click goes. Where the tags
-    leave too little room, just the GitHub mark in a round button."""
-    size, isz, gap, side = 12, 12, 6, 9
-    d, tw = f.sans_medium.path("View on GitHub", size, 0, 0)
-    full = side + isz + gap + tw + side
-    width = full if right - full >= room_from else h          # icon-only when crowded
-    x0 = right - width
-    out = (f'<rect x="{fmt(x0 + .5)}" y="{fmt(y + .5)}" width="{fmt(width - 1)}" height="{h - 1}" rx="{h / 2 - .5}" '
-           f'fill="{SURFACE}" stroke="{CYAN}" stroke-opacity="0.45"/>')
-    ix = x0 + (side if width == full else (h - isz) / 2)
-    out += icon("github", ix, y + (h - isz) / 2, isz, CYAN)
-    if width == full:
-        d, _ = f.sans_medium.path("View on GitHub", size, ix + isz + gap, y + h / 2 + size * 0.36)
-        out += f'<path d="{d}" fill="{CYAN}"/>'
-    return out
+def card(f: Fonts, title: str, cover: str, line: str, cta: str, colour: str, w: float = CW) -> str:
+    """`w` is 400 for the big cards and 258 for the small ones, which sit
+    three to a row; a phone gets every card at 400."""
+    pad, size, step = (18, 14, 21) if w == CW else (16, 13, 19)
+    cover_h = round(w * 420 / 800)
+    lines = f.sans.wrap(line, size, w - 2 * pad)
+    room = 2 if w == CW else 3  # every card in a row leaves the same room
+    if len(lines) > room:
+        sys.exit(f"Card sentence for {title} needs more than {room} lines")
+    h = cover_h + 26 + room * step + 32
+    picture = base64.b64encode((COVERS / f"{cover}.webp").read_bytes()).decode()
+    out = [f'<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="16"/></clipPath></defs>',
+           f'<g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="#0a0e16"/>'
+           f'<image width="{w}" height="{cover_h}" preserveAspectRatio="xMidYMid slice" '
+           f'href="data:image/webp;base64,{picture}"/></g>',
+           f'<rect y="{cover_h}" width="{w}" height="2" fill="{colour}"/>',
+           f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="15.5" fill="none" '
+           f'stroke="{colour}" stroke-opacity="0.45"/>']
+    y = cover_h + 28
+    for i, text in enumerate(lines):
+        d, _ = f.sans.path(text, size, pad, y + i * step)
+        out.append(f'<path d="{d}" fill="#c9d1de"/>')
+    base = h - 17
+    d, tw = f.sans_semibold.path(cta, size, pad, base)
+    out.append(f'<path d="{d}" fill="{colour}"/>')
+    out.append(icon("arrow-up-right", pad + tw + 4, base - 12, 14, colour, 2.4))
+    return svg(w, h, "\n".join(out), title, margin=CARD_GAP)
 
 
 # ══ Focus Areas cards ══════════════════════════════════════════════════════
@@ -1311,9 +1300,6 @@ BUTTONS = [
     ("btn-github", "GitHub", "github", "left", "cyan", ROW_W),
     ("btn-linkedin", "LinkedIn", "linkedin", "left", "pink", ROW_W),
     ("btn-contact", "Get in touch", "arrow-right", "right", "primary", ROW_W),
-    ("btn-cverdict-live", "View CVErdict live site", "arrow-up-right", "right", "primary", None),
-    ("btn-openfix-live", "View OpenFix live site", "arrow-up-right", "right", "primary", None),
-    ("btn-pqcshift-live", "View PQCShift live site", "arrow-up-right", "right", "primary", None),
 ]
 
 BTN_STYLES = {  # globals.css .btn-ghost-* / .btn-primary
@@ -1454,6 +1440,9 @@ def main(font_dir: Path, site_dir: Path | None = None) -> None:
     outputs = {"header.svg": header(f), "header-phone.svg": header_phone(f)}
     for repo, *details in CARDS:
         outputs[f"card-{repo}.svg"] = card(f, *details)
+    for repo, *details in SMALL_CARDS:
+        outputs[f"card-{repo}.svg"] = card(f, *details, w=FW)
+        outputs[f"card-{repo}-wide.svg"] = card(f, *details)
     outputs.update(focus_cards(f))
     outputs.update(focus_cards(f, wide=True))
     outputs.update(stack_cards(f))
