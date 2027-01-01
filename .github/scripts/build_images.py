@@ -1108,10 +1108,10 @@ SMALL_CARDS = [
      "See example reports", "#22d3ee"),
     ("claude-owasp-security-skills", "OWASP skills for Claude Code", "skills",
      "Gives Claude Code the OWASP security rules while it writes your code.",
-     "View on GitHub", "#ff9d5c"),
+     "View on GitHub", "#7db1ff"),
     ("snyk-ai-secure-pipeline", "AI secure pipeline", "pipeline",
      "Four AI assistants built an app. Snyk caught the holes they left.",
-     "View on GitHub", "#b9a2ff"),
+     "View on GitHub", "#ff8fd0"),
 ]
 
 CW, PAD = 400, 24
