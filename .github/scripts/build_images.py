@@ -1110,7 +1110,7 @@ SMALL_CARDS = [
      "Gives Claude Code the OWASP security rules while it writes your code.",
      "View on GitHub", "#7db1ff"),
     ("snyk-ai-secure-pipeline", "AI secure pipeline", "pipeline",
-     "Four AI assistants built an app. Snyk caught the holes they left.",
+     "A hands-on workshop: scan an app built by four AI assistants, then fix what Snyk finds.",
      "View on GitHub", "#ff8fd0"),
 ]
 
