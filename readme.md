@@ -42,7 +42,7 @@
 
 <a href="https://markusweldon.github.io/agentinel/"><picture><source media="(max-width: 640px)" srcset="images/card-agentinel-wide.svg?v=2"><img src="images/card-agentinel.svg?v=2" alt="Agentinel: checks what your AI agents can reach, and warns when they could leak data. Opens example reports."></picture></a>
 <a href="https://github.com/markusweldon/claude-owasp-security-skills"><picture><source media="(max-width: 640px)" srcset="images/card-claude-owasp-security-skills-wide.svg?v=3"><img src="images/card-claude-owasp-security-skills.svg?v=3" alt="OWASP skills for Claude Code: gives Claude Code the OWASP security rules while it writes your code."></picture></a>
-<a href="https://github.com/markusweldon/snyk-ai-secure-pipeline"><picture><source media="(max-width: 640px)" srcset="images/card-snyk-ai-secure-pipeline-wide.svg?v=4"><img src="images/card-snyk-ai-secure-pipeline.svg?v=4" alt="AI secure pipeline: a hands-on workshop. Scan an app built by four AI assistants, then fix what Snyk finds."></picture></a>
+<a href="https://github.com/markusweldon/snyk-ai-secure-pipeline"><picture><source media="(max-width: 640px)" srcset="images/card-snyk-ai-secure-pipeline-wide.svg?v=5"><img src="images/card-snyk-ai-secure-pipeline.svg?v=5" alt="AI secure pipeline: a hands-on workshop. Scan an app built by four AI assistants, then fix what Snyk finds."></picture></a>
 
 Source code: [Raidar](https://github.com/markusweldon/raidar) · [CVErdict](https://github.com/markusweldon/cverdict) · [OpenFix](https://github.com/markusweldon/openfix) · [PQCShift](https://github.com/markusweldon/pqcshift) · [Agentinel](https://github.com/markusweldon/agentinel)
 
