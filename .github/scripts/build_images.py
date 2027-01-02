@@ -1083,36 +1083,37 @@ def header(f: Fonts, text: bool = True, phone: bool = False) -> str:
 
 
 # ══ Project cards ══════════════════════════════════════════════════════════
-# A picture of the project in its own colours, one plain sentence, and where
-# the click goes. The pictures are in covers/ (see covers/covers.mjs).
+# A picture of the project in its own colours, framed in this profile's: a
+# pink-to-cyan edge, a violet panel, pink links to live sites and cyan links
+# to GitHub, like the buttons at the top. The pictures are in covers/ (see covers/covers.mjs).
 
 COVERS = Path(__file__).resolve().parent / "covers"
 
-# (repo, title, cover, sentence, where the click goes, the project's colour)
+# (repo, title, cover, sentence, live site)
 CARDS = [
     ("raidar", "Raidar", "raidar",
      "Replays real AI-driven attacks, step by step, and shows what would have stopped them.",
-     "raidar.dev", "#ff6b6d"),
+     "raidar.dev"),
     ("cverdict", "CVErdict", "cverdict",
      "Thousands of new software flaws come out every month. See the few worth your time, and why.",
-     "cverdict.dev", "#ffa94d"),
+     "cverdict.dev"),
     ("openfix", "OpenFix", "openfix",
      "Takes what your security scanner finds, has any AI model write the fix, then proves it works.",
-     "openfix.dev", "#c6f432"),
+     "openfix.dev"),
     ("pqcshift", "PQCShift", "pqcshift",
      "Finds the encryption a quantum computer could break, and plans your move to something safe.",
-     "pqcshift.dev", "#b9a2ff"),
+     "pqcshift.dev"),
 ]
 SMALL_CARDS = [
     ("agentinel", "Agentinel", "agentinel",
      "Checks what your AI agents can reach, and warns when they could leak data.",
-     "View on GitHub", "#22d3ee"),
+     None),
     ("claude-owasp-security-skills", "OWASP skills for Claude Code", "skills",
      "Gives Claude Code the OWASP security rules while it writes your code.",
-     "View on GitHub", "#ffd24a"),
+     None),
     ("snyk-ai-secure-pipeline", "AI secure pipeline", "pipeline",
      "A hands-on workshop: scan an app built by four AI assistants, then fix what Snyk finds.",
-     "View on GitHub", "#4ade80"),
+     None),
 ]
 
 CW, PAD = 400, 24
@@ -1159,11 +1160,13 @@ def panel(w: float, h: float, wash: bool = False, top_line: bool = False) -> lis
     return out
 
 
-def card(f: Fonts, title: str, cover: str, line: str, cta: str, colour: str, w: float = CW,
-         repo_too: bool = False) -> str:
+BUTTON_W = 146  # the View on GitHub button, the same on every card
+
+
+def card(f: Fonts, title: str, cover: str, line: str, site: str | None, w: float = CW) -> str:
     """`w` is 400 for the big cards and 258 for the small ones, which sit
-    three to a row; a phone gets every card at 400. `repo_too` adds a second
-    label, "View on GitHub", on the right (see halves)."""
+    three to a row; a phone gets every card at 400. Every card has the View on
+    GitHub button; `site` adds the live site's address on the left."""
     pad, size, step = (18, 14, 21) if w == CW else (16, 13, 19)
     cover_h = round(w * 420 / 800)
     lines = f.sans.wrap(line, size, w - 2 * pad)
@@ -1172,23 +1175,28 @@ def card(f: Fonts, title: str, cover: str, line: str, cta: str, colour: str, w: 
         sys.exit(f"Card sentence for {title} needs more than {room} lines")
     h = cover_h + 26 + room * step + 32
     picture = base64.b64encode((COVERS / f"{cover}.webp").read_bytes()).decode()
-    out = [f'<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="16"/></clipPath></defs>',
-           f'<g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="#0a0e16"/>'
+    out = [f'<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="16"/></clipPath>'
+           f'<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{w}" y2="0">'
+           f'<stop offset="0.05" stop-color="{PINK}"/><stop offset="0.5" stop-color="{PURPLE}"/>'
+           f'<stop offset="0.95" stop-color="{CYAN}"/></linearGradient>'
+           f'<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f0036"/>'
+           f'<stop offset="1" stop-color="{SURFACE}"/></linearGradient></defs>',
+           f'<g clip-path="url(#c)"><rect y="{cover_h}" width="{w}" height="{h - cover_h}" fill="url(#panel)"/>'
            f'<image width="{w}" height="{cover_h}" preserveAspectRatio="xMidYMid slice" '
            f'href="data:image/webp;base64,{picture}"/></g>',
-           f'<rect y="{cover_h}" width="{w}" height="2" fill="{colour}"/>',
-           f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="15.5" fill="none" '
-           f'stroke="{colour}" stroke-opacity="0.45"/>']
+           f'<rect y="{cover_h}" width="{w}" height="2" fill="url(#edge)"/>',
+           f'<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="15.25" fill="none" '
+           f'stroke="url(#edge)" stroke-width="1.5" stroke-opacity="0.85"/>']
     y = cover_h + 28
     for i, text in enumerate(lines):
         d, _ = f.sans.path(text, size, pad, y + i * step)
-        out.append(f'<path d="{d}" fill="#c9d1de"/>')
+        out.append(f'<path d="{d}" fill="#d3c2ea"/>')
     base = h - 17
-    d, tw = f.sans_semibold.path(cta, size, pad, base)
-    out.append(f'<path d="{d}" fill="{colour}"/>')
-    out.append(icon("arrow-up-right", pad + tw + 4, base - 12, 14, colour, 2.4))
-    if repo_too:
-        out.append(repo_button(f, w / 2 + 40, base - 21, w / 2 - 40 - pad + 4))
+    if site:
+        d, tw = f.sans_semibold.path(site, size, pad, base)
+        out.append(f'<path d="{d}" fill="{PINK}"/>')
+        out.append(icon("arrow-up-right", pad + tw + 4, base - 12, 14, PINK, 2.4))
+    out.append(repo_button(f, w - pad + 4 - BUTTON_W, base - 21, BUTTON_W))
     return svg(w, h, "\n".join(out), title, margin=CARD_GAP)
 
 
@@ -1198,8 +1206,8 @@ def repo_button(f: Fonts, x: float, y: float, w: float, h: float = 32) -> str:
     tx = x + (w - isz - gap - f.sans_medium.width(label, size)) / 2
     d, _ = f.sans_medium.path(label, size, tx + isz + gap, y + h / 2 + 4.6)
     return (f'<rect x="{fmt(x + .5)}" y="{fmt(y + .5)}" width="{fmt(w - 1)}" height="{h - 1}" rx="{h / 2 - .5}" '
-            f'fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.4"/>'
-            + icon("github", tx, y + (h - isz) / 2, isz, "#ffffff") + f'<path d="{d}" fill="#ffffff"/>')
+            f'fill="{CYAN}" fill-opacity="0.07" stroke="{CYAN}" stroke-opacity="0.55"/>'
+            + icon("github", tx, y + (h - isz) / 2, isz, CYAN) + f'<path d="{d}" fill="{CYAN}"/>')
 
 
 def halves(card_svg: str) -> tuple[str, str]:
@@ -1467,7 +1475,7 @@ def main(font_dir: Path, site_dir: Path | None = None) -> None:
     f = Fonts(font_dir)
     outputs = {"header.svg": header(f), "header-phone.svg": header_phone(f)}
     for repo, *details in CARDS:
-        outputs[f"card-{repo}-site.svg"], outputs[f"card-{repo}-repo.svg"] = halves(card(f, *details, repo_too=True))
+        outputs[f"card-{repo}-site.svg"], outputs[f"card-{repo}-repo.svg"] = halves(card(f, *details))
     for repo, *details in SMALL_CARDS:
         outputs[f"card-{repo}.svg"] = card(f, *details, w=FW)
         outputs[f"card-{repo}-wide.svg"] = card(f, *details)
