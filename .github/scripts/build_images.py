@@ -1206,7 +1206,7 @@ def halves(card_svg: str) -> tuple[str, str]:
     """One card as two pictures that meet in the middle, because a README
     picture can only be one link: the left half opens the live site, the
     right half the repo. Each is 206 wide; on a phone the readme's srcset
-    shrinks them (1.18x is 206 / 1.18 = 175) so the pair still fits one row."""
+    shrinks them (1.272x is 206 / 1.272 = 162) so the pair still fits one row."""
     width, height = (float(v) for v in re.search(r'width="([\d.]+)" height="([\d.]+)"', card_svg).groups())
     def half(x):
         return re.sub(r'width="[\d.]+" height="[\d.]+" viewBox="[^"]+"',
