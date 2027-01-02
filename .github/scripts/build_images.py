@@ -1213,8 +1213,11 @@ def repo_button(f: Fonts, x: float, y: float, w: float, h: float = 32) -> str:
 def halves(card_svg: str) -> tuple[str, str]:
     """One card as two pictures that meet in the middle, because a README
     picture can only be one link: the left half opens the live site, the
-    right half the repo. Each is 206 wide; on a phone the readme's srcset
-    shrinks them (1.272x is 206 / 1.272 = 162) so the pair still fits one row."""
+    right half the repo. Each is 206 wide. On a phone the readme's srcset
+    shrinks them (1.312x is 206 / 1.312 = 157) so the pair still fits one row:
+    the profile page leaves 82px less than the screen, the file page only 66.
+    Wider sizes in the list stop three halves sharing a row, which would split
+    a card. Check the profile page itself after changing this."""
     width, height = (float(v) for v in re.search(r'width="([\d.]+)" height="([\d.]+)"', card_svg).groups())
     def half(x):
         return re.sub(r'width="[\d.]+" height="[\d.]+" viewBox="[^"]+"',
