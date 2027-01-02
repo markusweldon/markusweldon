@@ -1205,20 +1205,14 @@ def repo_button(f: Fonts, x: float, y: float, w: float, h: float = 32) -> str:
 def halves(card_svg: str) -> tuple[str, str]:
     """One card as two pictures that meet in the middle, because a README
     picture can only be one link: the left half opens the live site, the
-    right half the repo."""
+    right half the repo. Each is 206 wide; on a phone the readme's srcset
+    shrinks them (1.18x is 206 / 1.18 = 175) so the pair still fits one row."""
     width, height = (float(v) for v in re.search(r'width="([\d.]+)" height="([\d.]+)"', card_svg).groups())
     def half(x):
         return re.sub(r'width="[\d.]+" height="[\d.]+" viewBox="[^"]+"',
                       f'width="{fmt(width / 2)}" height="{fmt(height)}" '
                       f'viewBox="{fmt(x)} {-CARD_GAP} {fmt(width / 2)} {fmt(height)}"', card_svg, count=1)
     return half(-CARD_GAP), half(-CARD_GAP + width / 2)
-
-
-def repo_bar(f: Fonts, title: str) -> str:
-    """The same GitHub link as its own button, under the whole card, for a
-    phone, where the two halves would not fit side by side."""
-    back = f'<rect width="{CW}" height="40" rx="20" fill="#0a0e16"/>'  # so it shows on a white page too
-    return svg(CW, 40, back + repo_button(f, 0, 0, CW, 40), f"{title} on GitHub", margin=CARD_GAP)
 
 
 # ══ Focus Areas cards ══════════════════════════════════════════════════════
@@ -1474,8 +1468,6 @@ def main(font_dir: Path, site_dir: Path | None = None) -> None:
     outputs = {"header.svg": header(f), "header-phone.svg": header_phone(f)}
     for repo, *details in CARDS:
         outputs[f"card-{repo}-site.svg"], outputs[f"card-{repo}-repo.svg"] = halves(card(f, *details, repo_too=True))
-        outputs[f"card-{repo}-wide.svg"] = card(f, *details)
-        outputs[f"card-{repo}-bar.svg"] = repo_bar(f, details[0])
     for repo, *details in SMALL_CARDS:
         outputs[f"card-{repo}.svg"] = card(f, *details, w=FW)
         outputs[f"card-{repo}-wide.svg"] = card(f, *details)
