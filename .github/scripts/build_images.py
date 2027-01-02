@@ -26,6 +26,7 @@ site hero's horizon strips: the same skyline, Mt Hood and Silicon Forest.
 import base64
 import math
 import random
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -1091,16 +1092,16 @@ COVERS = Path(__file__).resolve().parent / "covers"
 CARDS = [
     ("raidar", "Raidar", "raidar",
      "Replays real AI-driven attacks, step by step, and shows what would have stopped them.",
-     "View on GitHub", "#ff6b6d"),
+     "raidar.dev", "#ff6b6d"),
     ("cverdict", "CVErdict", "cverdict",
      "Thousands of new software flaws come out every month. See the few worth your time, and why.",
-     "View on GitHub", "#ffa94d"),
+     "cverdict.dev", "#ffa94d"),
     ("openfix", "OpenFix", "openfix",
      "Takes what your security scanner finds, has any AI model write the fix, then proves it works.",
-     "View on GitHub", "#c6f432"),
+     "openfix.dev", "#c6f432"),
     ("pqcshift", "PQCShift", "pqcshift",
      "Finds the encryption a quantum computer could break, and plans your move to something safe.",
-     "View on GitHub", "#b9a2ff"),
+     "pqcshift.dev", "#b9a2ff"),
 ]
 SMALL_CARDS = [
     ("agentinel", "Agentinel", "agentinel",
@@ -1158,9 +1159,11 @@ def panel(w: float, h: float, wash: bool = False, top_line: bool = False) -> lis
     return out
 
 
-def card(f: Fonts, title: str, cover: str, line: str, cta: str, colour: str, w: float = CW) -> str:
+def card(f: Fonts, title: str, cover: str, line: str, cta: str, colour: str, w: float = CW,
+         repo_too: bool = False) -> str:
     """`w` is 400 for the big cards and 258 for the small ones, which sit
-    three to a row; a phone gets every card at 400."""
+    three to a row; a phone gets every card at 400. `repo_too` adds a second
+    label, "View on GitHub", on the right (see halves)."""
     pad, size, step = (18, 14, 21) if w == CW else (16, 13, 19)
     cover_h = round(w * 420 / 800)
     lines = f.sans.wrap(line, size, w - 2 * pad)
@@ -1184,7 +1187,38 @@ def card(f: Fonts, title: str, cover: str, line: str, cta: str, colour: str, w: 
     d, tw = f.sans_semibold.path(cta, size, pad, base)
     out.append(f'<path d="{d}" fill="{colour}"/>')
     out.append(icon("arrow-up-right", pad + tw + 4, base - 12, 14, colour, 2.4))
+    if repo_too:
+        out.append(repo_button(f, w / 2 + 40, base - 21, w / 2 - 40 - pad + 4))
     return svg(w, h, "\n".join(out), title, margin=CARD_GAP)
+
+
+def repo_button(f: Fonts, x: float, y: float, w: float, h: float = 32) -> str:
+    size, isz, gap = 13, 15, 7
+    label = "View on GitHub"
+    tx = x + (w - isz - gap - f.sans_medium.width(label, size)) / 2
+    d, _ = f.sans_medium.path(label, size, tx + isz + gap, y + h / 2 + 4.6)
+    return (f'<rect x="{fmt(x + .5)}" y="{fmt(y + .5)}" width="{fmt(w - 1)}" height="{h - 1}" rx="{h / 2 - .5}" '
+            f'fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.4"/>'
+            + icon("github", tx, y + (h - isz) / 2, isz, "#ffffff") + f'<path d="{d}" fill="#ffffff"/>')
+
+
+def halves(card_svg: str) -> tuple[str, str]:
+    """One card as two pictures that meet in the middle, because a README
+    picture can only be one link: the left half opens the live site, the
+    right half the repo."""
+    width, height = (float(v) for v in re.search(r'width="([\d.]+)" height="([\d.]+)"', card_svg).groups())
+    def half(x):
+        return re.sub(r'width="[\d.]+" height="[\d.]+" viewBox="[^"]+"',
+                      f'width="{fmt(width / 2)}" height="{fmt(height)}" '
+                      f'viewBox="{fmt(x)} {-CARD_GAP} {fmt(width / 2)} {fmt(height)}"', card_svg, count=1)
+    return half(-CARD_GAP), half(-CARD_GAP + width / 2)
+
+
+def repo_bar(f: Fonts, title: str) -> str:
+    """The same GitHub link as its own button, under the whole card, for a
+    phone, where the two halves would not fit side by side."""
+    back = f'<rect width="{CW}" height="40" rx="20" fill="#0a0e16"/>'  # so it shows on a white page too
+    return svg(CW, 40, back + repo_button(f, 0, 0, CW, 40), f"{title} on GitHub", margin=CARD_GAP)
 
 
 # ══ Focus Areas cards ══════════════════════════════════════════════════════
@@ -1439,7 +1473,9 @@ def main(font_dir: Path, site_dir: Path | None = None) -> None:
     f = Fonts(font_dir)
     outputs = {"header.svg": header(f), "header-phone.svg": header_phone(f)}
     for repo, *details in CARDS:
-        outputs[f"card-{repo}.svg"] = card(f, *details)
+        outputs[f"card-{repo}-site.svg"], outputs[f"card-{repo}-repo.svg"] = halves(card(f, *details, repo_too=True))
+        outputs[f"card-{repo}-wide.svg"] = card(f, *details)
+        outputs[f"card-{repo}-bar.svg"] = repo_bar(f, details[0])
     for repo, *details in SMALL_CARDS:
         outputs[f"card-{repo}.svg"] = card(f, *details, w=FW)
         outputs[f"card-{repo}-wide.svg"] = card(f, *details)
