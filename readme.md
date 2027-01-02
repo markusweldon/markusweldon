@@ -35,16 +35,16 @@
 
 **Security tooling for the agentic-AI era**
 
-<a href="https://raidar.dev"><img src="images/card-raidar.svg?v=2" width="400" alt="Raidar: replays real AI-driven attacks, step by step, and shows what would have stopped them. Opens raidar.dev."></a>
-<a href="https://cverdict.dev"><img src="images/card-cverdict.svg?v=2" width="400" alt="CVErdict: thousands of new software flaws come out every month. See the few worth your time, and why. Opens cverdict.dev."></a>
-<a href="https://openfix.dev"><img src="images/card-openfix.svg?v=2" width="400" alt="OpenFix: takes what your security scanner finds, has any AI model write the fix, then proves it works. Opens openfix.dev."></a>
-<a href="https://pqcshift.dev"><img src="images/card-pqcshift.svg?v=2" width="400" alt="PQCShift: finds the encryption a quantum computer could break, and plans your move to something safe. Opens pqcshift.dev."></a>
+<a href="https://github.com/markusweldon/raidar"><img src="images/card-raidar.svg?v=7" width="400" alt="Raidar: replays real AI-driven attacks, step by step, and shows what would have stopped them."></a>
+<a href="https://github.com/markusweldon/cverdict"><img src="images/card-cverdict.svg?v=7" width="400" alt="CVErdict: thousands of new software flaws come out every month. See the few worth your time, and why."></a>
+<a href="https://github.com/markusweldon/openfix"><img src="images/card-openfix.svg?v=7" width="400" alt="OpenFix: takes what your security scanner finds, has any AI model write the fix, then proves it works."></a>
+<a href="https://github.com/markusweldon/pqcshift"><img src="images/card-pqcshift.svg?v=7" width="400" alt="PQCShift: finds the encryption a quantum computer could break, and plans your move to something safe."></a>
 
-<a href="https://markusweldon.github.io/agentinel/"><picture><source media="(max-width: 640px)" srcset="images/card-agentinel-wide.svg?v=6"><img src="images/card-agentinel.svg?v=6" alt="Agentinel: checks what your AI agents can reach, and warns when they could leak data. Opens example reports."></picture></a>
-<a href="https://github.com/markusweldon/claude-owasp-security-skills"><picture><source media="(max-width: 640px)" srcset="images/card-claude-owasp-security-skills-wide.svg?v=6"><img src="images/card-claude-owasp-security-skills.svg?v=6" alt="OWASP skills for Claude Code: gives Claude Code the OWASP security rules while it writes your code."></picture></a>
-<a href="https://github.com/markusweldon/snyk-ai-secure-pipeline"><picture><source media="(max-width: 640px)" srcset="images/card-snyk-ai-secure-pipeline-wide.svg?v=6"><img src="images/card-snyk-ai-secure-pipeline.svg?v=6" alt="AI secure pipeline: a hands-on workshop. Scan an app built by four AI assistants, then fix what Snyk finds."></picture></a>
+<a href="https://github.com/markusweldon/agentinel"><picture><source media="(max-width: 640px)" srcset="images/card-agentinel-wide.svg?v=7"><img src="images/card-agentinel.svg?v=7" alt="Agentinel: checks what your AI agents can reach, and warns when they could leak data."></picture></a>
+<a href="https://github.com/markusweldon/claude-owasp-security-skills"><picture><source media="(max-width: 640px)" srcset="images/card-claude-owasp-security-skills-wide.svg?v=7"><img src="images/card-claude-owasp-security-skills.svg?v=7" alt="OWASP skills for Claude Code: gives Claude Code the OWASP security rules while it writes your code."></picture></a>
+<a href="https://github.com/markusweldon/snyk-ai-secure-pipeline"><picture><source media="(max-width: 640px)" srcset="images/card-snyk-ai-secure-pipeline-wide.svg?v=7"><img src="images/card-snyk-ai-secure-pipeline.svg?v=7" alt="AI secure pipeline: a hands-on workshop. Scan an app built by four AI assistants, then fix what Snyk finds."></picture></a>
 
-Source code: [Raidar](https://github.com/markusweldon/raidar) · [CVErdict](https://github.com/markusweldon/cverdict) · [OpenFix](https://github.com/markusweldon/openfix) · [PQCShift](https://github.com/markusweldon/pqcshift) · [Agentinel](https://github.com/markusweldon/agentinel)
+**Live sites:** [raidar.dev](https://raidar.dev) · [cverdict.dev](https://cverdict.dev) · [openfix.dev](https://openfix.dev) · [pqcshift.dev](https://pqcshift.dev)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/synthwave-divider.svg">
