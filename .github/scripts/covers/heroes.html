@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8">
+<!-- The pictures at the top of two READMEs, 1280 x 460, drawn like their
+     covers (covers.html). Screenshot each .hero into docs/assets/hero.png of:
+       #skills    claude-owasp-security-skills
+       #pipeline  snyk-ai-secure-pipeline -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#333;font-family:"Space Grotesk Variable","Space Grotesk",sans-serif;color:#f5f7fa}
+.hero{width:1280px;height:460px;position:relative;overflow:hidden;background:
+  repeating-linear-gradient(0deg,transparent 0 47px,#ffffff07 47px 48px),
+  repeating-linear-gradient(90deg,transparent 0 47px,#ffffff07 47px 48px),
+  radial-gradient(60% 110% at 100% 0,var(--wash),transparent 70%),#0a0e16}
+canvas,.hero>svg{position:absolute;inset:0;width:1280px;height:460px}
+.name{position:absolute;left:56px;top:48px;font-size:34px;font-weight:600;letter-spacing:-.01em;color:#c9d1de}
+h2{position:absolute;left:56px;line-height:1.04;letter-spacing:-.035em;font-weight:700}
+h2 b{display:block;color:var(--c);font-weight:700}
+#skills{--c:#ffd24a;--wash:#3a3113}
+#pipeline{--c:#4ade80;--wash:#12392a}
+#skills h2{bottom:56px;font-size:84px}
+#pipeline h2{top:100px;font-size:60px}
+#pipeline h2 b{display:inline}
+.gate{position:absolute;top:210px;transform:translateX(-50%);background:#eafff2;color:#06210f;border-radius:10px;padding:4px 14px;font-size:24px;font-weight:700}
+</style>
+<section class="hero" id="skills"><svg viewBox="0 0 1280 460"><defs><filter id="s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter></defs><g id="fan"></g></svg>
+<div class="name">OWASP skills for Claude Code</div><h2>Five skills.<b>Safer code.</b></h2></section>
+<section class="hero" id="pipeline"><canvas width="1280" height="460"></canvas>
+<div class="name">AI secure pipeline</div><h2>AI wrote it. <b>The pipeline caught it.</b></h2></section>
+<script>
+const icons = [
+  ["#5b9dff", '<circle r="34"/><path d="M-34 0H34M0-34C19-12 19 12 0 34C-19 12-19-12 0-34"/>'],
+  ["#b18cff", '<path d="M-14-32C-34-32-20-4-38 0C-20 4-34 32-14 32M14-32C34-32 20-4 38 0C20 4 34 32 14 32"/>'],
+  ["#ffd24a", '<path d="M0-40L10-10L40 0L10 10L0 40L-10 10L-40 0L-10-10Z"/>'],
+  ["#ff7a6b", '<rect x="-22" y="-38" width="44" height="76" rx="9"/><path d="M-6 25H6"/>'],
+  ["#3fd6a5", '<circle cx="-30" cy="-20" r="11"/><circle cx="-30" cy="24" r="11"/><circle cx="30" cy="2" r="11"/><path d="M-19-20C4-20 4 2 19 2M-19 24C4 24 4 2 19 2"/>'],
+];
+
+const names = ["Web", "APIs", "AI", "Mobile", "CI/CD"];
+document.querySelector("#fan").innerHTML = [0, 4, 1, 3, 2].map((i) => {
+  const [c, icon] = icons[i];
+  return `<g transform="translate(896 900) rotate(${(i - 2) * 12.4}) translate(0 -${i === 2 ? 668 : 650})"><rect x="-76" y="-118" width="152" height="236" rx="20" fill="${c}" opacity=".4" filter="url(#s)"/><rect x="-76" y="-118" width="152" height="236" rx="20" fill="${c}"/><rect x="-66" y="-108" width="132" height="216" rx="12" fill="none" stroke="#0a0e16" stroke-opacity=".28" stroke-width="3"/><g transform="translate(0 -24)" fill="none" stroke="#0a0e16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${icon}</g><text y="78" text-anchor="middle" font-size="28" font-weight="700" fill="#0a0e16">${names[i]}</text></g>`;
+}).join("");
+
+// Four scans, one after another: each holds back its share of the bad squares.
+const x = document.querySelector("#pipeline canvas").getContext("2d");
+let seed = 11;
+const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const S = 20, first = 262, rows = 10, gates = [300, 560, 820, 1080];
+["Code", "Packages", "Container", "Cloud"].forEach((t, i) => {
+  const d = document.createElement("div"); d.className = "gate"; d.textContent = t; d.style.left = gates[i] + "px";
+  document.querySelector("#pipeline").append(d);
+});
+for (let row = 0; row < rows; row++) for (let px = 0; px < 1280; px += S) {
+  if (gates.some((g) => Math.abs(px + 8 - g) < 18)) continue;
+  const passed = gates.filter((g) => px > g).length, next = gates[passed];
+  const near = next ? Math.max(0, 1 - (next - px) / 110) : 0;
+  const bad = next && r() < 0.05 * (4 - passed) / 4 + near * 0.6;
+  if (r() > 0.66 + near * 0.3) continue;
+  const mix = passed / 4, c = bad ? "#ff4d4f" : r() < mix ? "#4ade80" : "#6f7f99";
+  x.globalAlpha = bad ? 1 : 0.45 + r() * 0.45; x.fillStyle = c; x.shadowColor = c; x.shadowBlur = bad ? 12 : 0;
+  x.beginPath(); x.roundRect(px, first + row * S, S - 5, S - 5, 4); x.fill();
+}
+x.globalAlpha = 1; x.shadowBlur = 0;
+for (const g of gates) {
+  const beam = x.createLinearGradient(g - 40, 0, g + 40, 0);
+  beam.addColorStop(0, "#4ade8000"); beam.addColorStop(0.5, "#4ade8077"); beam.addColorStop(1, "#4ade8000");
+  x.fillStyle = beam; x.fillRect(g - 40, 244, 80, 216); x.fillStyle = "#eafff2"; x.fillRect(g - 3, 244, 6, 216);
+}
+</script>
