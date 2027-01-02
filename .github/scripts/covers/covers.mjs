@@ -22,7 +22,11 @@ await page.addStyleTag({
     face("Space Grotesk Variable", "space-grotesk/files/space-grotesk-latin-wght-normal.woff2") +
     face("JetBrains Mono Variable", "jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"),
 });
-await page.evaluate(() => document.fonts.ready);
+await page.evaluate(async () => {
+  await document.fonts.ready;
+  await Promise.all([500, 700].map((w) => document.fonts.load(`${w} 20px "JetBrains Mono Variable"`)));
+  drawPipe();
+});
 for (const id of ["agentinel", "skills", "pipeline"]) {
   const png = await page.locator(`#${id}`).screenshot();
   await sharp(png).resize(800, 420).webp({ quality: 88 }).toFile(new URL(`${id}.webp`, import.meta.url).pathname);
